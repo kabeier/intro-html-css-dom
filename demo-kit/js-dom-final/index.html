@@ -1,93 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Trainer Profile</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://codeplatoon.github.io/se-immersive-live-slides/intro-html-css-dom/demo-kit/js-dom-final/">
+<title>Moved · Code Platoon Lectures</title>
+<style>
+:root { --on-accent:#fff; --bg:#f6f7f9; --card:#fff; --ink:#1b2230; --muted:#5b6475; --accent:#1f5eff; --line:#dde1e8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12151b; --card:#1b2029; --ink:#e8ebf1; --muted:#9aa3b2; --accent:#7ea2ff; --line:#2c3341; --on-accent:#0b1020; } }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+       font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:16px; }
+main { max-width:640px; width:100%; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:36px 32px; }
+.tag { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+h1 { font-size:30px; line-height:1.2; margin:0 0 12px; }
+p { margin:0 0 16px; color:var(--muted); }
+a.go { display:block; margin:20px 0; padding:16px 18px; border-radius:10px; background:var(--accent); color:var(--on-accent); text-decoration:none;
+       font-weight:600; word-break:break-all; }
+a.go:hover { filter:brightness(1.08); }
+.old { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:14px; text-decoration:line-through; color:var(--muted); word-break:break-all; }
+.hub { font-size:16px; }
+.hub a { color:var(--accent); }
+</style>
 </head>
 <body>
-  <header>
-    <h1 id="page-title">Trainer Profile</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#team">Team</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <p id="card-count"></p>
-  </header>
-  <main>
-    <section id="about" class="card">
-      <h2>About me</h2>
-      <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu">
-      <p>I am <em>learning</em> to build web pages, <strong>one tag at a time</strong>.</p>
-      <p>Read about Pikachu on the <a href="https://www.pokemon.com/us/pokedex/pikachu" target="_blank">Pokédex</a>.</p>
-      <p>Pallet Town<br>Kanto region</p>
-      <p>Favorite type: <span class="type">Electric</span></p>
-      <h3>Stats</h3>
-      <div class="stats">
-        <p>Badges: 8</p>
-        <p>Wins: 12</p>
-      </div>
-      <article>
-        <h3>Latest battle</h3>
-        <p>Pikachu beat Onix in three turns.</p>
-      </article>
-      <aside>Tip: electric moves do nothing to ground types.</aside>
-    </section>
-    <section id="team" class="card">
-      <h2>My team</h2>
-      <ol>
-        <li>Pikachu</li>
-        <li>Bulbasaur</li>
-        <li>Charmander</li>
-      </ol>
-      <label for="new-pokemon">New Pokémon</label>
-      <input type="text" id="new-pokemon" name="new-pokemon">
-      <button id="add-pokemon" type="button">Add to team</button>
-      <table>
-        <thead>
-          <tr><th>Pokémon</th><th>Type</th><th>Level</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Pikachu</td><td>Electric</td><td>12</td></tr>
-          <tr><td>Bulbasaur</td><td>Grass</td><td>9</td></tr>
-        </tbody>
-      </table>
-      <h3>Type guide</h3>
-      <dl>
-        <dt>Electric</dt>
-        <dd>Strong against water and flying types.</dd>
-      </dl>
-    </section>
-    <section id="contact" class="card">
-      <h2>Battle request</h2>
-      <form>
-        <label for="trainer">Your name</label>
-        <input type="text" id="trainer" name="trainer">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password">
-        <label for="favorite">Favorite type</label>
-        <select id="favorite" name="favorite">
-          <option>Fire</option>
-          <option>Water</option>
-        </select>
-        <fieldset>
-          <legend>Battle style</legend>
-          <label><input type="radio" name="style" value="single"> Single</label>
-          <label><input type="radio" name="style" value="double"> Double</label>
-        </fieldset>
-        <label><input type="checkbox" name="rules" value="agree"> I accept the rules</label>
-        <label for="message">Message</label>
-        <textarea id="message" name="message"></textarea>
-        <button type="submit">Send</button>
-      </form>
-      <p id="output"></p>
-    </section>
-  </main>
-  <footer>
-    <p>Made with HTML and CSS</p>
-  </footer>
+<main>
+  <div class="tag">This page has moved</div>
+  <h1>These slides have a new home</h1>
+  <p>Code Platoon's lecture slides now live in the CodePlatoon GitHub organization. This page is here:</p>
+  <a class="go" id="go" href="https://codeplatoon.github.io/se-immersive-live-slides/intro-html-css-dom/demo-kit/js-dom-final/">https://codeplatoon.github.io/se-immersive-live-slides/intro-html-css-dom/demo-kit/js-dom-final/</a>
+  <p><b>Update your bookmark.</b> This old address will stop working soon.</p>
+  <p class="old" id="old"></p>
+  <p class="hub">All lectures: <a href="https://codeplatoon.github.io/se-immersive-live-slides/">https://codeplatoon.github.io/se-immersive-live-slides/</a></p>
+</main>
+<script>
+  { // keep the slide number (#12) and any ?query on the new link
+    const a = document.getElementById('go')
+    if (location.search || location.hash) { a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; a.textContent = a.href }
+  }
+  document.getElementById('old').textContent = 'Old address: ' + location.href</script>
 </body>
 </html>

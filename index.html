@@ -3,153 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML, CSS & the DOM</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://codeplatoon.github.io/se-immersive-live-slides/intro-html-css-dom/">
+<title>Moved · Code Platoon Lectures</title>
 <style>
-  :root { --paper:#f4f6f9; --grid:#dce3ee; --ink:#1b2230; --muted:#5b6577; --blue:#2552c9; --green:#13795b; --sticky:#ffe76a; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--ink); font-size: 18px; line-height: 1.5;
-    background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) -1px -1px / 40px 40px,
-                linear-gradient(90deg, var(--grid) 1px, transparent 1px) -1px -1px / 40px 40px; }
-  main { max-width: 1120px; margin: 0 auto; padding: 64px 28px 80px; }
-  h1 { font: 800 clamp(44px, 7vw, 80px)/0.95 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; margin: 0 0 16px; }
-  .lede { max-width: 60ch; color: var(--muted); font-size: 20px; margin: 0 0 48px; }
-  .lectures { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
-  section { background: #fff; border: 2px solid var(--ink); border-radius: 4px; padding: 28px; }
-  .date { display: inline-block; font: 700 17px 'Atkinson Hyperlegible', sans-serif; background: var(--ink); color: #fff; padding: 4px 12px; border-radius: 3px; margin: 0 0 14px; }
-  .num { font: 800 64px/1 'Bricolage Grotesque', sans-serif; color: var(--blue); }
-  h2 { font: 800 30px/1.1 'Bricolage Grotesque', sans-serif; margin: 8px 0 6px; letter-spacing: -0.01em; }
-  section > p { margin: 0 0 22px; color: var(--muted); }
-  a.slides { display: block; background: var(--sticky); color: var(--ink); text-decoration: none; padding: 20px 22px; margin-bottom: 18px;
-    transform: rotate(-0.8deg); box-shadow: 0 10px 18px -10px rgb(27 34 48 / 0.45); transition: transform .15s; }
-  a.slides:hover, a.slides:focus-visible { transform: rotate(0deg) translateY(-2px); }
-  a.slides b { display: block; font: 800 26px 'Bricolage Grotesque', sans-serif; }
-  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  ol a { display: block; padding: 14px 16px; border: 2px solid var(--grid); border-radius: 4px; color: var(--ink); text-decoration: none; }
-  ol a:hover, ol a:focus-visible { border-color: var(--blue); }
-  ol a b { color: var(--blue); }
-  ol a span { display: block; color: var(--muted); font-size: 16px; }
-  h3 { font: 800 26px 'Bricolage Grotesque', sans-serif; margin: 56px 0 14px; }
-  .kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .kit a { background: #fff; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
-  .gallery figure { margin: 0; background: #fff; border: 2px solid var(--grid); border-radius: 4px; padding: 8px; }
-  .gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; display: block; }
-  .gallery figcaption { font-size: 15px; padding: 6px 2px 0; display: flex; justify-content: space-between; gap: 8px; }
-  .gallery figcaption a { color: var(--blue); }
-  .install { margin-bottom: 20px; }
-  .install h4 { font: 800 21px 'Bricolage Grotesque', sans-serif; margin: 28px 0 6px; }
-  .install h4:first-child { margin-top: 0; }
-  .install .steps { display: block; list-style: decimal; padding-left: 1.4em; margin: 0 0 14px; }
-  .install .steps li::marker { font-weight: 700; color: var(--blue); } .install .steps li { margin-bottom: 12px; }
-  .os { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
-  .os h5 { font: 700 17px 'Bricolage Grotesque', sans-serif; margin: 6px 0 4px; }
-  @media (max-width: 760px) { .os { grid-template-columns: 1fr; } }
-  .install code { font-size: 0.9em; background: #e8ecf3; padding: 1px 5px; border-radius: 3px; }
-  .cmdwrap { position: relative; margin: 8px 0 6px; }
-  pre.cmd { background: var(--ink); color: #fff; padding: 16px 18px; padding-right: 90px; border-radius: 4px; overflow-x: auto; margin: 0; font-size: 15px; }
-  pre.cmd code { background: none; padding: 0; }
-  .copy { position: absolute; top: 10px; right: 10px; font: 700 14px 'Atkinson Hyperlegible'; padding: 6px 12px; border-radius: 4px; border: 0; background: var(--sticky); color: var(--ink); cursor: pointer; }
-  .fail { margin: 0 0 8px; padding: 14px 18px; background: var(--sticky); transform: rotate(-0.4deg); }
-  .install .steps a, details a { display: inline; padding: 0; border: 0; color: var(--blue); text-decoration: underline; }
-  details { margin: 6px 0 14px; }
-  summary { cursor: pointer; font-weight: 700; color: var(--blue); }
-  footer { margin-top: 56px; color: var(--muted); font-size: 16px; }
-  a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { a.slides { transition: none; } }
-  .lsimg { display: block; width: 100%; max-width: 760px; border-radius: 4px; margin: 6px 0 14px; }
+:root { --on-accent:#fff; --bg:#f6f7f9; --card:#fff; --ink:#1b2230; --muted:#5b6475; --accent:#1f5eff; --line:#dde1e8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#12151b; --card:#1b2029; --ink:#e8ebf1; --muted:#9aa3b2; --accent:#7ea2ff; --line:#2c3341; --on-accent:#0b1020; } }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+       font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding:16px; }
+main { max-width:640px; width:100%; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:36px 32px; }
+.tag { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+h1 { font-size:30px; line-height:1.2; margin:0 0 12px; }
+p { margin:0 0 16px; color:var(--muted); }
+a.go { display:block; margin:20px 0; padding:16px 18px; border-radius:10px; background:var(--accent); color:var(--on-accent); text-decoration:none;
+       font-weight:600; word-break:break-all; }
+a.go:hover { filter:brightness(1.08); }
+.old { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:14px; text-decoration:line-through; color:var(--muted); word-break:break-all; }
+.hub { font-size:16px; }
+.hub a { color:var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <p class="date">📅 Wednesday, November 4, 2026</p>
-  <h1>HTML, CSS &amp; the DOM</h1>
-  <p class="lede">How a web page is built before any framework: HTML for what is on the page, CSS for how it looks, and (in lecture 2) JavaScript for what it does. We build a Trainer profile page one short step at a time. Everything opens in a new tab, so keep this page open as your home base.</p>
-
-  <div class="lectures">
-    <section>
-      <div class="num">1</div>
-      <h2>HTML &amp; CSS</h2>
-      <p>The page skeleton, text tags and semantic tags, three kinds of list, a table, and a full form sent to a real server; then CSS three ways, selectors, specificity, the box model and responsive design. About 76 minutes.</p>
-      <a class="slides" href="lecture-1-html-css/slides.html" target="_blank" rel="noopener"><b>Open the slides</b>Arrow keys to move, F for fullscreen, N to type the next step, A to show the live page</a>
-      <ol>
-        <li><a href="fixit.html?lesson=html-css" target="_blank" rel="noopener"><b>Activity: Fix It</b><span>Ten broken pages. Fix the code, press Fix, get a ✅. Problems 1–6 first.</span></a></li>
-        <li><a href="lecture-1-html-css/css-playground/" target="_blank" rel="noopener"><b>CSS Playground</b><span>35 common CSS properties: step through the values and watch them apply, then see them all in one list.</span></a></li>
-        <li><a href="explore.html?lesson=html-css&amp;at=f1" target="_blank" rel="noopener"><b>Code Explorer</b><span>The page after every feature. Click any line to see what it does, why it is there and when we added it. Fell behind? Download the code at any feature.</span></a></li>
-        <li><a href="https://codeplatoon.github.io/se-curriculum/phase-II/04-Front-End/1-vanilla-development/1-html-css/" target="_blank" rel="noopener"><b>Curriculum page</b><span>This lesson on the Code Platoon curriculum site</span></a></li>
-      </ol>
-    </section>
-    <section>
-      <div class="num">2</div>
-      <h2>JavaScript &amp; the DOM</h2>
-      <p>css/ and js/ folders, js/script.js with defer, finding elements, creating them on a click, the event object, forms without a reload, and bubbling.</p>
-      <a class="slides" href="lecture-2-js-dom/slides.html" target="_blank" rel="noopener"><b>Open the slides</b>Arrow keys to move, F for fullscreen, N to type the next step, A to show the live page</a>
-      <ol>
-        <li><a href="fixit.html?lesson=js-dom" target="_blank" rel="noopener"><b>Activity: Fix It (JavaScript)</b><span>Ten broken scripts: null errors, missing dots, reloads, bubbling. Problems 1–6 first.</span></a></li>
-        <li><a href="explore.html?lesson=js-dom&amp;at=f1" target="_blank" rel="noopener"><b>Code Explorer</b><span>js/script.js after every feature. Click any line for its story; lecture 1 lines link back to lecture 1.</span></a></li>
-        <li><a href="https://codeplatoon.github.io/se-curriculum/phase-II/04-Front-End/1-vanilla-development/2-js-dom/" target="_blank" rel="noopener"><b>Curriculum page</b><span>This lesson on the Code Platoon curriculum site</span></a></li>
-      </ol>
-    </section>
-  </div>
-
-  <h3 id="live-server">Set up Live Server (do this before lecture 1)</h3>
-  <section class="install">
-    <p>Live Server shows your page in the browser and reloads it every time you save.</p>
-    <h4>1 · Install it (once per laptop)</h4>
-    <ol class="steps">
-      <li>In VS Code, click <b>Extensions</b> in the left bar (Ctrl+Shift+X, Cmd+Shift+X on a Mac).</li>
-      <li>Search <b>live server</b>. Pick the one by <b>Ritwick Dey</b>: others have similar names.</li>
-      <li>Click <b>Install</b>.</li>
-    </ol>
-    <a href="diagrams/HC1-01-live-server-install.png" target="_blank" rel="noopener"><img class="lsimg" src="diagrams/HC1-01-live-server-install.png" alt="The VS Code Extensions panel: 1 the Extensions icon, 2 the search box with live server typed in it, 3 Live Server by Ritwick Dey, 4 where the Install button appears." loading="lazy"></a>
-    <h4>2 · Start it</h4>
-    <ol class="steps">
-      <li>Open your <b>folder</b> in VS Code (File → Open Folder), not a single file.</li>
-      <li>Click <b>Go Live</b> at the bottom right. Or right-click <code>index.html</code> → <b>Open with Live Server</b>.</li>
-      <li>Your browser opens <code>http://127.0.0.1:5500/index.html</code>. <code>127.0.0.1</code> means this computer, so <code>localhost:5500</code> works too. Only you can see it.</li>
-      <li>Change your code and save (Ctrl+S): the page reloads by itself.</li>
-    </ol>
-    <a href="diagrams/HC1-02-go-live.png" target="_blank" rel="noopener"><img class="lsimg" src="diagrams/HC1-02-go-live.png" alt="The status bar at the bottom right of VS Code, with an arrow to Go Live." loading="lazy"></a>
-    <h4>3 · Stop it</h4>
-    <ol class="steps">
-      <li>Click <b>Port : 5500</b> in the same spot. It goes back to <b>Go Live</b>.</li>
-    </ol>
-    <a href="diagrams/HC1-03-port-5500.png" target="_blank" rel="noopener"><img class="lsimg" src="diagrams/HC1-03-port-5500.png" alt="The status bar while the server runs, with an arrow to Port : 5500." loading="lazy"></a>
-    <p class="fail"><b>If this breaks:</b> "Open a folder or workspace" = you opened one file: use File → Open Folder. Page not updating? The file isn't saved: a dot on the tab means unsaved. No Go Live button? Right-click <code>index.html</code> → Open with Live Server.</p>
-  </section>
-
-  <h3 id="homework">Homework Part I: HTML &amp; CSS</h3>
-  <section class="install">
-    <p><b>Top to bottom</b>, as the curriculum says: "Assignments should be completed from top to bottom as they will raise in difficulty the lower in the stack." All links are on the curriculum's <a href="https://codeplatoon.github.io/se-curriculum/phase-II/04-Front-End/1-vanilla-development/assignments/" target="_blank" rel="noopener">Assignments page</a>.</p>
-    <ol class="steps">
-      <li><a href="https://github.com/Code-Platoon-Assignments/html-css-to-do-list-I.git" target="_blank" rel="noopener">Assignment - To-Do List I</a></li>
-      <li><a href="https://github.com/Code-Platoon-Assignments/html-css-to-do-list-II.git" target="_blank" rel="noopener">Assignment - To-Do List II</a></li>
-      <li><a href="https://github.com/Code-Platoon-Assignments/html-top-ten.git" target="_blank" rel="noopener">Assignment - Top Ten</a></li>
-      <li><b>Assignment - Portfolio Website (Start)</b>: "Use the HTML and CSS you were introduced to today to start a portfolio website for yourself. This does not need to be completed today, but it's important to begin so you can continue building it as you learn more." Sections to include: <b>About Me</b> (a short paragraph about you), <b>Projects</b> (links to GitHub projects), any other sections you'd like to add.</li>
-    </ol>
-    <p class="fail"><b>Stuck on a tag or property?</b> Open the Code Explorer and click the line that uses it, or search MDN for the one word (e.g. "mdn label").</p>
-  </section>
-
-  <h3 id="homework-2">Homework Part II: JavaScript &amp; the DOM</h3>
-  <section class="install">
-    <p>From the curriculum's <a href="https://codeplatoon.github.io/se-curriculum/phase-II/04-Front-End/1-vanilla-development/assignments/" target="_blank" rel="noopener">Assignments page</a>, in this order:</p>
-    <ol class="steps">
-      <li><a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events" target="_blank" rel="noopener">Assignment - MDN Introduction to Events</a>. Work through the <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#a_simple_example" target="_blank" rel="noopener">Simple Example DOM Events tutorial</a>. Read the following sections: What is an Event · Using <code>addEventListener()</code> · Other event listener mechanisms · Event objects · Preventing default behavior · Event bubbling</li>
-      <li><a href="https://github.com/Code-Platoon-Assignments/html-number-guessing-game.git" target="_blank" rel="noopener">Assignment - Guess a Number</a></li>
-      <li><a href="https://github.com/Code-Platoon-Assignments/html-dom-manipulation.git" target="_blank" rel="noopener">Assignment - DOM Manipulation</a></li>
-      <li><a href="https://drive.google.com/file/d/1rPqa4ygtGHo01omVSYpAviDmvXKX7RL1/view?usp=drive_link" target="_blank" rel="noopener">Reading Assignment - RADR (Chapter 3)</a></li>
-    </ol>
-    <p><b>Stretch:</b> <a href="https://github.com/Code-Platoon-Assignments/html-static-webpage.git" target="_blank" rel="noopener">Create a Static Webpage</a></p>
-    <p class="fail"><b>"Cannot set properties of null"?</b> Your querySelector found nothing: check the selector (dot for a class, # for an id) and that the script has <code>defer</code>.</p>
-  </section>
-
-  <h3>Kit</h3>
-  <ol class="kit">
-    <li><a href="https://github.com/kabeier/intro-html-css-dom/tree/main/demo-kit/html-css-final" target="_blank" rel="noopener"><b>The finished page</b><span>index.html and styles.css at the end of lecture 1.</span></a></li>
-    <li><a href="https://github.com/kabeier/intro-html-css-dom/tree/main/demo-kit/js-dom-final" target="_blank" rel="noopener"><b>The finished page, lecture 2</b><span>index.html, css/styles.css and js/script.js at the end of lecture 2.</span></a></li>
-  </ol>
-
-  <footer>Earlier lectures: <a href="https://kabeier.github.io/fundamentals-week/" target="_blank" rel="noopener">Fundamentals week</a> · <a href="https://kabeier.github.io/intro-docker/" target="_blank" rel="noopener">Docker</a> · <a href="https://kabeier.github.io/intro-js-py/" target="_blank" rel="noopener">JS &amp; Python</a> · <a href="https://kabeier.github.io/intro-tdd/" target="_blank" rel="noopener">TDD</a> · <a href="https://kabeier.github.io/intro-github-actions/" target="_blank" rel="noopener">GitHub Actions</a>.</footer>
+  <div class="tag">This page has moved</div>
+  <h1>These slides have a new home</h1>
+  <p>Code Platoon's lecture slides now live in the CodePlatoon GitHub organization. This page is here:</p>
+  <a class="go" id="go" href="https://codeplatoon.github.io/se-immersive-live-slides/intro-html-css-dom/">https://codeplatoon.github.io/se-immersive-live-slides/intro-html-css-dom/</a>
+  <p><b>Update your bookmark.</b> This old address will stop working soon.</p>
+  <p class="old" id="old"></p>
+  <p class="hub">All lectures: <a href="https://codeplatoon.github.io/se-immersive-live-slides/">https://codeplatoon.github.io/se-immersive-live-slides/</a></p>
 </main>
+<script>
+  { // keep the slide number (#12) and any ?query on the new link
+    const a = document.getElementById('go')
+    if (location.search || location.hash) { a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; a.textContent = a.href }
+  }
+  document.getElementById('old').textContent = 'Old address: ' + location.href</script>
 </body>
 </html>
